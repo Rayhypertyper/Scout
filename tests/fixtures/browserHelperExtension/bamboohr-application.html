@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BambooHR</title>
+<style>[hidden], [aria-hidden="true"] { display: none } label { display: block } #menus { position: fixed; top: 0; right: 0; background: white } .fab-SelectToggle__placeholder { color: #777 }</style>
+</head><body>
+<img alt="Example Company" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<div><h1 data-fabric-component="Headline">Software Developer Intern</h1><div>Engineering - Montreal, Quebec (Hybrid)</div></div>
+<button type="button" data-bi-id="careers-site-apply-button">Apply for This Job</button>
+<form id="job-application-form" novalidate hidden>
+  <div aria-hidden="true"><label for="nickname_hpcsaf">Please leave this field blank</label><input id="nickname_hpcsaf" name="nickname_hpcsaf"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="firstName">First Name *</label><input id="firstName" name="firstName"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="lastName">Last Name *</label><input id="lastName" name="lastName"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="email">Email *</label><input id="email" name="email"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="phone">Phone *</label><input id="phone" name="phone"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="street">Address *</label><input id="street" name="streetAddress.value"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="city">City *</label><input id="city" name="city.value"></div>
+  <div data-fabric-component="SelectField InputWrapper" id="region-wrapper"><label>State *</label><button id="region" class="fab-SelectToggle" type="button" data-menu-id="region-menu" aria-label="State –Select–" aria-expanded="false"><span class="fab-SelectToggle__placeholder">–Select–</span></button></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="zip">ZIP *</label><input id="zip" name="zip.value"></div>
+  <div data-fabric-component="SelectField InputWrapper"><label>Country *</label><button id="country" class="fab-SelectToggle" type="button" data-menu-id="country-menu" aria-label="Country –Select–" aria-expanded="false"><span class="fab-SelectToggle__placeholder">–Select–</span></button></div>
+  <div data-fabric-component="Flex"><p data-fabric-component="BodyText">Resume*</p><div data-fabric-component="FileUpload"><div data-fabric-component="FileUploadInput"><button type="button">Choose File*</button><p data-fabric-component="BodyText">No file selected</p><input aria-label="file-input" type="file" accept=".pdf,.doc,.docx" style="display:none"></div><input name="resumeFileId" type="hidden"></div></div>
+  <div data-fabric-component="Flex"><p data-fabric-component="BodyText">Cover Letter</p><div data-fabric-component="FileUpload"><div data-fabric-component="FileUploadInput"><button type="button">Choose File</button><p data-fabric-component="BodyText">No file selected</p><input aria-label="file-input" type="file" accept=".pdf,.doc,.docx" style="display:none"></div><input name="coverLetterFileId" type="hidden"></div></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="available">Date Available *</label><input id="available" placeholder="mm/dd/yyyy"><button type="button" aria-haspopup="dialog" aria-label="Pick a date.">Calendar</button></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="desiredPay">Desired Pay *</label><input id="desiredPay" name="desiredPay"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="websiteUrl">Website, Blog or Portfolio</label><input id="websiteUrl" name="websiteUrl"></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="linkedinUrl">LinkedIn URL</label><input id="linkedinUrl" name="linkedinUrl"></div>
+  <div data-fabric-component="SelectField InputWrapper"><label>Highest Education Obtained *</label><button id="education" class="fab-SelectToggle" type="button" data-menu-id="education-menu" aria-label="Highest Education Obtained –Select–" aria-expanded="false"><span class="fab-SelectToggle__placeholder">–Select–</span></button></div>
+  <div data-fabric-component="TextField InputWrapper"><label for="educationInstitutionName">College/University *</label><input id="educationInstitutionName" name="educationInstitutionName"></div>
+  <fieldset><legend>Are you currently enrolled as a student in a Canadian post-secondary institution? *</legend><label><input name="customQuestionAnswers.yes_no_190" type="radio" value="Yes">Yes</label><label><input name="customQuestionAnswers.yes_no_190" type="radio" value="No">No</label></fieldset>
+  <fieldset><legend>Have you written automated tests before? *</legend><label><input name="customQuestionAnswers.yes_no_191" type="radio" value="Yes">Yes</label><label><input name="customQuestionAnswers.yes_no_191" type="radio" value="No">No</label></fieldset>
+  <fieldset><legend>Avez-vous le droit de travailler légalement au Canada ? Are you legally allowed to work in Canada? *</legend><label><input name="authorization" type="radio" value="Yes">Yes</label><label><input name="authorization" type="radio" value="No">No</label></fieldset>
+  <fieldset><legend>Will you now or in the future require immigration sponsorship from Example Company to work in Canada? *</legend><label><input name="sponsorship" type="radio" value="Yes">Yes</label><label><input name="sponsorship" type="radio" value="No">No</label></fieldset>
+  <div data-fabric-component="TextField InputWrapper"><label for="narrative">Pourquoi ce poste vous intéresse-t-il? / Why are you interested in this role?</label><textarea id="narrative" name="customQuestionAnswers.long_175"></textarea><textarea aria-hidden="true" readonly></textarea></div>
+  <fieldset><legend>Which topics interest you?</legend><label><input type="checkbox" name="interests" value="Testing">Testing</label><label><input type="checkbox" name="interests" value="Robotics">Robotics</label></fieldset>
+  <label><input id="consent" type="checkbox">I consent to the privacy policy</label>
+  <input aria-label="Security code" name="captcha">
+</form>
+<label for="job-link">Link to This Job</label><input id="job-link" value="https://example.bamboohr.com/careers/69" readonly>
+<button type="submit" form="job-application-form">Submit Application</button>
+<button type="button" id="cancel">Cancel</button>
+<div id="menus"></div><output id="submit-count">0</output>
+<script>
+  const form = document.getElementById('job-application-form');
+  window.committed = {};
+  form.addEventListener('input', event => { window.committed[event.target.id || event.target.name] = event.target.value; });
+  form.addEventListener('change', event => { window.committed[event.target.id || event.target.name] = event.target.type === 'radio' || event.target.type === 'checkbox' ? event.target.checked : event.target.value; });
+  form.addEventListener('submit', event => { event.preventDefault(); document.getElementById('submit-count').textContent = String(Number(document.getElementById('submit-count').textContent) + 1); });
+  document.querySelector('[data-bi-id="careers-site-apply-button"]').addEventListener('click', () => { form.hidden = false; });
+  document.getElementById('cancel').addEventListener('click', () => { form.hidden = true; });
+  window.catalogs = { country: ['United States', 'Canada', 'France'], region: ['California', 'New York'], education: ['High School', 'Some College', 'College - Bachelor of Arts', 'College - Bachelor of Science', 'College - Master of Science'] };
+  function wire(button) {
+    button.addEventListener('click', () => {
+      const wasOpen = button.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.fab-SelectToggle').forEach(toggle => toggle.setAttribute('aria-expanded', 'false'));
+      document.getElementById('menus').replaceChildren();
+      if (wasOpen) return;
+      button.setAttribute('aria-expanded', 'true');
+      if (button.dataset.changeJob) history.pushState({}, '', '/careers/70');
+      const search = document.createElement('input'); search.setAttribute('aria-label', 'Search'); search.value = '';
+      const menu = document.createElement('div'); menu.id = button.dataset.menuId; menu.setAttribute('role', 'menu');
+      (window.catalogs[button.id] || []).forEach(label => {
+        const option = document.createElement('div'); option.setAttribute('role', 'menuitem'); option.textContent = label;
+        option.addEventListener('click', () => {
+          if (button.dataset.rejectSelection) return;
+          button.replaceChildren();
+          const content = document.createElement('div'); content.className = 'fab-SelectToggle__content'; content.textContent = label; button.append(content);
+          button.setAttribute('aria-expanded', 'false'); document.getElementById('menus').replaceChildren();
+          window.committed[button.id] = label;
+          if (button.id === 'country') {
+            const wrapper = document.getElementById('region-wrapper');
+            wrapper.querySelector('label').textContent = label === 'Canada' ? 'Province *' : 'State *';
+            const old = document.getElementById('region'); const fresh = old.cloneNode(true);
+            old.replaceWith(fresh); wire(fresh);
+            window.catalogs.region = label === 'Canada' ? ['Ontario', 'Quebec'] : ['California', 'New York'];
+          }
+        });
+        menu.append(option);
+      });
+      document.getElementById('menus').append(search, menu); search.focus();
+    });
+  }
+  document.querySelectorAll('.fab-SelectToggle').forEach(wire);
+</script></body></html>

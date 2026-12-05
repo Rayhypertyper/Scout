@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-US">
+  <meta charset="utf-8">
+  <title>Synthetic Workday searchable referral</title>
+  <body>
+    <div data-automation-id="pageHeader"><h3 tabindex="-1">My Information</h3></div>
+    <form>
+      <div data-automation-id="formField-source">
+        <label for="source--source">How Did You Hear About Us?*</label>
+        <div data-automation-id="multiSelectContainer">
+          <div data-automation-id="multiselectInputContainer">
+            <input id="source--source" data-automation-id="searchBox" enterkeyhint="search" placeholder="Search" aria-required="true">
+          </div>
+          <ul role="listbox" data-automation-id="selectedItemList" aria-label="items selected"></ul>
+        </div>
+      </div>
+      <button data-automation-id="pageFooterNextButton">Save and Continue</button>
+    </form>
+    <div role="listbox" data-automation-id="activeListContainer" aria-label="Options Expanded" hidden></div>
+    <output id="search-count">0</output>
+    <output id="choice-count">0</output>
+    <output id="submit-count">0</output>
+    <script>
+      const input = document.getElementById("source--source");
+      const results = document.querySelector('[data-automation-id="activeListContainer"]');
+      const selected = document.querySelector('[data-automation-id="selectedItemList"]');
+      const increment = id => { document.getElementById(id).textContent = String(Number(document.getElementById(id).textContent) + 1); };
+      document.querySelector("form").addEventListener("submit", event => { event.preventDefault(); increment("submit-count"); });
+      document.querySelector("h3").addEventListener("click", () => { results.hidden = true; });
+      input.addEventListener("input", () => { results.hidden = true; results.replaceChildren(); });
+      input.addEventListener("keyup", event => {
+        if (event.key !== "Enter") return;
+        increment("search-count");
+        const query = input.value;
+        setTimeout(() => {
+          if (input.value !== query) return;
+          results.replaceChildren();
+          const labels = document.body.dataset.alternatives === "true" ? ["Indeed", "LinkedIn Jobs", "Linked In"] : ["LinkedIn", "LinkedIn", "LinkedIn Learning"];
+          for (const [index, label] of labels.entries()) {
+            const option = document.createElement("div");
+            option.setAttribute("role", "option");
+            option.id = `synthetic-referral-${index}`;
+            option.innerHTML = `<div data-automation-id="promptLeafNode"><input type="radio" tabindex="-1"><div data-automation-id="promptOption"></div></div>`;
+            option.querySelector('[data-automation-id="promptOption"]').textContent = label;
+            option.querySelector('[data-automation-id="promptOption"]').addEventListener("click", () => {
+              increment("choice-count");
+              if (document.body.dataset.commit === "false") return;
+              const chip = document.createElement("li");
+              chip.setAttribute("data-automation-id", "selectedItem");
+              chip.textContent = label;
+              selected.replaceChildren(chip);
+              input.value = "";
+              results.hidden = true;
+            });
+            results.append(option);
+          }
+          results.hidden = false;
+        }, 250);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self' blob:; img-src 'self' blob: data:; frame-src 'none'; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>Resume preview · Scout</title>
+    <link rel="stylesheet" href="popup.css" />
+    <link rel="stylesheet" href="document-preview.css" />
+  </head>
+  <body>
+    <header class="preview-header">
+      <div class="preview-heading">
+        <h1 id="preview-title">Resume preview</h1>
+        <p id="document-name" class="document-name">Loading saved document…</p>
+      </div>
+      <a id="download-document" class="button button-dark" hidden>Download original</a>
+    </header>
+    <main class="preview-main">
+      <p id="preview-status" class="preview-status" role="status" aria-live="polite">Opening the document stored in this browser…</p>
+      <div id="pdf-controls" class="pdf-controls" aria-label="PDF page controls" hidden>
+        <button id="pdf-previous" class="button button-quiet" type="button">Previous page</button>
+        <span id="pdf-page-status" role="status" aria-live="polite"></span>
+        <button id="pdf-next" class="button button-quiet" type="button">Next page</button>
+        <label for="pdf-zoom">Zoom
+          <select id="pdf-zoom">
+            <option value="fit">Fit width</option>
+            <option value="1">100%</option>
+            <option value="1.5">150%</option>
+            <option value="2">200%</option>
+          </select>
+        </label>
+      </div>
+      <div id="pdf-preview" class="pdf-preview" hidden>
+        <canvas id="pdf-canvas" role="img" aria-label="PDF page"></canvas>
+      </div>
+      <details id="pdf-text-disclosure" class="pdf-text-disclosure" hidden>
+        <summary>Read page text</summary>
+        <p id="pdf-text"></p>
+      </details>
+      <article id="docx-preview" class="docx-preview" aria-label="Document text preview" hidden></article>
+      <div id="preview-empty" class="preview-empty" role="status" aria-live="polite" hidden>
+        <h2 id="empty-title">No saved resume</h2>
+        <p id="empty-message">Open the Scout extension and choose a resume under Documents, then select Preview resume.</p>
+      </div>
+    </main>
+    <script src="document-preview-data.js"></script>
+    <script type="module" src="document-preview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-US"><head><title>Software Intern @ Example Employer</title>
+<style>
+  [hidden] { display: none !important; } label { display: block; } input, button, select { padding: 5px; }
+  .clipped { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+</style></head><body>
+<h1 class="ashby-job-posting-heading">Software Intern</h1>
+<aside class="ashby-job-posting-left-pane"><div><h2>Location</h2><p>Remote - United States</p></div></aside>
+<div id="form" role="tabpanel">
+  <div class="ashby-application-form-autofill-input-root"><h3>Autofill from resume</h3><input type="file" class="clipped"><button>Upload file</button></div>
+  <div data-field-path="_systemfield_resume" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="_systemfield_resume">Resume *</label>
+    <div class="ashby-application-form-input-file"><input id="_systemfield_resume" type="file" class="clipped" accept=".pdf,.docx">
+      <div class="ashby-application-form-input-file-dropzone"><button>Upload File</button><p>or drag and drop here</p></div>
+    </div>
+  </div>
+  <div data-field-path="_systemfield_name" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="_systemfield_name">Legal Name *</label><div><input id="_systemfield_name" name="_systemfield_name"></div>
+  </div>
+  <div data-field-path="_systemfield_email" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="_systemfield_email">Email Address *</label><input id="_systemfield_email" type="email">
+  </div>
+  <div data-field-path="phone" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="phone">Mobile Number *</label><input id="phone" type="tel">
+    <div class="ashby-application-form-texting-consent-description"><p>Do you consent to receiving text messages?</p>
+      <label><input name="communicationConsent" type="radio" value="given">Yes - I consent</label>
+      <label><input name="communicationConsent" type="radio" value="notGiven">No - I do not consent</label>
+    </div>
+  </div>
+  <div data-field-path="_systemfield_location" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="_systemfield_location">Location - City and State of Residence *</label>
+    <div><input role="combobox" class="ashby-application-form-input-autocomplete" placeholder="Start typing..." aria-haspopup="listbox" aria-expanded="false" data-catalog="location"></div>
+  </div>
+  <div data-field-path="available"><fieldset class="ashby-application-form-input-radio-group">
+    <label class="ashby-application-form-question-title" for="available">Are you available for the full internship? *</label>
+    <span><input type="radio" id="available-yes" name="available"></span><label for="available-yes">Yes</label>
+    <span><input type="radio" id="available-no" name="available"></span><label for="available-no">No</label>
+  </fieldset></div>
+  <div data-field-path="languages"><fieldset class="ashby-application-form-input-checkbox-group">
+    <label class="ashby-application-form-question-title" for="languages">Which programming languages have you used? *</label>
+    <span><input type="checkbox" name="Python" id="lang-python"></span><label for="lang-python">Python</label>
+    <span><input type="checkbox" name="JavaScript / TypeScript" id="lang-js"></span><label for="lang-js">JavaScript / TypeScript</label>
+  </fieldset></div>
+  <div data-field-path="interests"><fieldset class="ashby-application-form-input-checkbox-group">
+    <label class="ashby-application-form-question-title" for="interests">Which topics interest you? *</label>
+    <span><input type="checkbox" name="Python" id="interest-python"></span><label for="interest-python">Python</label>
+    <span><input type="checkbox" name="Databases" id="interest-db"></span><label for="interest-db">Databases</label>
+  </fieldset></div>
+  <div data-field-path="authorization" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="authorization">Are you legally authorized to work in the United States? *</label>
+    <div class="ashby-application-form-input-yesno"><button class="ashby-application-form-input-yesno-option" data-option="yes" aria-pressed="false">Yes</button><button class="ashby-application-form-input-yesno-option" data-option="no" aria-pressed="false">No</button><input type="checkbox" name="authorization" class="clipped"></div>
+  </div>
+  <div data-field-path="sponsorship" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="sponsorship">Will you require employment visa sponsorship? *</label>
+    <div class="ashby-application-form-input-yesno"><button class="ashby-application-form-input-yesno-option" data-option="yes" aria-pressed="false">Yes</button><button class="ashby-application-form-input-yesno-option" data-option="no" aria-pressed="false">No</button><input type="checkbox" name="sponsorship" class="clipped"></div>
+  </div>
+  <div data-field-path="_systemfield_education_history" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="_systemfield_education_history">Education History *</label>
+    <div id="education-rows"></div><button class="ashby-application-form-input-education-add">+ Add Education</button>
+  </div>
+  <div data-field-path="agreements" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="agreements">Copy of your employment agreement</label>
+    <div class="ashby-application-form-input-file"><input type="file" id="agreements" class="clipped"><button>Upload File</button></div>
+  </div>
+  <div data-field-path="code-link"><label class="ashby-application-form-question-title" for="code-link">If available, please provide a link to your GitHub, GitLab, personal project site, or technical portfolio showing examples of your code or software projects.</label><input id="code-link"></div>
+  <div data-field-path="professional-link"><label class="ashby-application-form-question-title" for="professional-link">If relevant please share your website or LinkedIn page that further demonstrates your skills or experience for this role?</label><input id="professional-link"></div>
+  <div data-field-path="latest-company"><label class="ashby-application-form-question-title" for="latest-company">Candidate's Company *</label><input id="latest-company"></div>
+  <div data-field-path="certify" class="ashby-application-form-field-entry">
+    <label class="ashby-application-form-question-title" for="certify">I certify that this application is accurate</label><input type="checkbox" id="certify">
+  </div>
+  <button id="submit">Submit Application</button><output id="submit-count">0</output>
+</div>
+<template id="education-template">
+  <div class="ashby-application-form-input-education-entry">
+    <div><label class="ashby-application-form-question-title">School *</label><div><input role="combobox" class="ashby-application-form-input-autocomplete" placeholder="Search schools..." aria-haspopup="listbox" aria-expanded="false" data-catalog="school"></div></div>
+    <div><label class="ashby-application-form-question-title">Degree</label><input data-property="degree"></div>
+    <div><label class="ashby-application-form-question-title">Field of Study</label><input data-property="major"></div>
+    <div><label class="ashby-application-form-question-title">Start Date</label><div data-property="startDate"><div><select><option disabled selected value="">Month...</option><option value="9">September</option></select></div><div><select><option disabled selected value="">Year...</option><option>2023</option><option>2024</option></select></div></div></div>
+    <div><label class="ashby-application-form-question-title">End Date</label><div data-property="endDate"><div><select><option disabled selected value="">Month...</option><option value="5">May</option></select></div><div><select><option disabled selected value="">Year...</option><option>2027</option><option>2028</option></select></div></div></div>
+    <label class="ashby-application-form-question-title"><input type="checkbox" data-property="isCurrent">Still Student?</label>
+  </div>
+</template>
+<script>
+  const catalogs = { location: ['Boston, Massachusetts, United States', 'Boston, Ontario, Canada'], school: ['Example University', 'Sample College'] };
+  let menuSequence = 0;
+  document.addEventListener('input', event => {
+    const input = event.target;
+    if (!input.matches('[data-catalog]')) return;
+    document.getElementById(input.getAttribute('aria-controls'))?.remove();
+    if (!input.value) { input.setAttribute('aria-expanded', 'false'); return; }
+    const list = document.createElement('div'); list.role = 'listbox'; list.id = 'catalog-' + menuSequence++;
+    input.setAttribute('aria-controls', list.id); input.setAttribute('aria-expanded', 'true');
+    document.body.append(list);
+    setTimeout(() => {
+      for (const label of catalogs[input.dataset.catalog].filter(label => label.toLowerCase().includes(input.value.toLowerCase()))) {
+        const option = document.createElement('div'); option.role = 'option'; option.textContent = label;
+        option.addEventListener('click', () => { input.value = label; input.dataset.selected = label; input.setAttribute('aria-expanded', 'false'); list.remove(); });
+        list.append(option);
+      }
+    }, 50);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && event.target.matches('[data-catalog]')) {
+      document.getElementById(event.target.getAttribute('aria-controls'))?.remove(); event.target.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.querySelectorAll('.ashby-application-form-input-yesno-option').forEach(button => button.addEventListener('click', () => {
+    setTimeout(() => button.parentElement.querySelectorAll('button').forEach(choice => choice.setAttribute('aria-pressed', String(choice === button))), 0);
+  }));
+  function addEducation() { document.querySelector('#education-rows').append(document.querySelector('#education-template').content.cloneNode(true)); }
+  document.querySelector('.ashby-application-form-input-education-add').addEventListener('click', addEducation); addEducation();
+  document.querySelector('#submit').addEventListener('click', () => { document.querySelector('#submit-count').textContent = String(Number(document.querySelector('#submit-count').textContent) + 1); });
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+updates=$(cat)
+printf '%s' "$updates" | python3 scripts/check-publish-privacy.py --pre-push --require-policy
+# Preserve an existing checkout-local push guard when hooksPath is enabled.
+legacy="$(git rev-parse --git-common-dir)/hooks/pre-push"
+if [ -x "$legacy" ] && ! [ "$legacy" -ef ".githooks/pre-push" ]; then
+    printf '%s' "$updates" | "$legacy" "$@"
+fi

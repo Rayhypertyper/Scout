@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Scout Application Helper",
+  "version": "1.0.59",
+  "description": "Fill application fields on Workday, Greenhouse, Lever, Ashby, and BambooHR, and track supported submissions. You submit yourself.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.myworkdayjobs.com/*"],
+      "js": ["answer-contract.js", "ats.js", "workday-entry.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["https://*.myworkdayjobs.com/*", "https://*.greenhouse.io/*", "https://*.greenhouse.com/*", "https://jobs.ashbyhq.com/*"],
+      "js": ["application-context.js", "application-submission.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "Scout Application Helper",
+    "default_popup": "popup.html"
+  }
+}

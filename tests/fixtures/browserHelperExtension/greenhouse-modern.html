@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><title>Software Engineer Intern | Example Employer</title>
+<style>
+  body { font: 16px sans-serif; max-width: 700px; margin: 24px auto; }
+  .select, .field-wrapper, .file-upload { margin: 16px 0; }
+  .select__control { border: 1px solid #aaa; padding: 8px; }
+  .select__option { padding: 8px; cursor: pointer; }
+  .select__single-value { display: inline-block; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+</style></head><body>
+<h1>Software Engineer Intern</h1>
+<!-- Sanitized structure of Greenhouse's current hosted application controls.
+     All applicant input and catalog entries below are fictional test data. -->
+<form id="application-form">
+  <label for="first_name">First Name*</label><input id="first_name" aria-label="First Name" autocomplete="given-name">
+  <label for="last_name">Last Name*</label><input id="last_name" aria-label="Last Name" autocomplete="family-name" value="Existing surname">
+  <label for="email">Email*</label><input id="email" aria-label="Email" autocomplete="email">
+  <fieldset class="phone-input"><legend class="visually-hidden">Phone</legend>
+    <div id="phone-country"></div>
+    <label for="phone">Phone*</label><input id="phone" aria-label="Phone" type="tel">
+  </fieldset>
+  <div id="location-picker"></div>
+  <div role="group" aria-labelledby="upload-label-resume" class="file-upload">
+    <div id="upload-label-resume">Resume/CV*</div><div class="file-upload__wrapper"><div><div>
+      <button type="button">Attach</button><label class="visually-hidden" for="resume">Attach</label>
+      <input id="resume" type="file" class="visually-hidden" accept=".pdf,.docx">
+    </div></div></div>
+  </div>
+  <div role="group" aria-labelledby="upload-label-cover" class="file-upload">
+    <div id="upload-label-cover">Cover Letter</div><div class="file-upload__wrapper"><div><div>
+      <button type="button">Attach</button><label class="visually-hidden" for="cover_letter">Attach</label>
+      <input id="cover_letter" type="file" class="visually-hidden" accept=".pdf,.docx">
+    </div></div></div>
+  </div>
+  <div id="school-picker"></div><div id="degree-picker"></div>
+  <label for="question_linkedin">LinkedIn Profile*</label><input id="question_linkedin" aria-label="LinkedIn Profile">
+  <div id="eligibility-picker"></div><div id="history-picker"></div><div id="graduation-picker"></div>
+  <div id="privacy-picker"></div>
+  <fieldset id="question_domains[]"><legend>Which technical domains are you most interested in? *</legend>
+    <div><input id="backend" name="question_domains[]" type="checkbox" value="1001"><label for="backend">Backend</label></div>
+    <div><input id="frontend" name="question_domains[]" type="checkbox" value="1002"><label for="frontend">Frontend</label></div>
+  </fieldset>
+  <button type="submit">Submit application</button>
+</form>
+<div role="listbox" id="unrelated-listbox"><div role="option">Not in this catalog</div></div>
+<script>
+  window.submitCount = 0;
+  document.querySelector('form').addEventListener('submit', event => { event.preventDefault(); window.submitCount++; });
+  window.catalogRequests = [];
+  window.catalogs = {};
+  function picker(target, id, label, options, remote = false) {
+    const root = document.getElementById(target);
+    root.className = 'select';
+    root.innerHTML = `<label id="${id}-label" for="${id}">${label}<span aria-hidden="true">*</span></label>
+      <div class="select-shell"><div class="select__control"><div class="select__value-container">
+        <div class="select__placeholder">Select...</div><div class="select__input-container">
+          <input class="select__input" id="${id}" role="combobox" aria-labelledby="${id}-label" aria-expanded="false" autocomplete="off">
+        </div></div><button type="button" aria-label="Toggle flyout">⌄</button></div>
+        <input required tabindex="-1" aria-hidden="true" value=""></div>`;
+    const input = document.getElementById(id);
+    const shell = root.querySelector('.select-shell');
+    const valueContainer = root.querySelector('.select__value-container');
+    let timer = null;
+    window.catalogs[id] = options;
+    function close() {
+      clearTimeout(timer);
+      shell.querySelector('[role="listbox"]')?.remove();
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-controls');
+    }
+    function render(search = '') {
+      shell.querySelector('[role="listbox"]')?.remove();
+      const menu = document.createElement('div');
+      menu.id = `react-select-${id}-listbox`;
+      menu.setAttribute('role', 'listbox');
+      for (const label of window.catalogs[id].filter(label => !remote || search ? label.toLowerCase().includes(search.toLowerCase()) : false)) {
+        const option = document.createElement('div');
+        option.className = 'select__option';
+        option.setAttribute('role', 'option');
+        option.textContent = label;
+        option.addEventListener('mousedown', event => event.preventDefault());
+        option.addEventListener('click', () => {
+          if (root.dataset.rejectSelection === 'true') return;
+          valueContainer.querySelector('.select__single-value')?.remove();
+          const selected = document.createElement('div');
+          selected.className = 'select__single-value';
+          selected.textContent = label;
+          valueContainer.prepend(selected);
+          root.dataset.selected = label;
+          input.value = '';
+          close();
+        });
+        menu.append(option);
+      }
+      shell.append(menu);
+      input.setAttribute('aria-controls', menu.id);
+    }
+    input.addEventListener('mousedown', event => {
+      event.preventDefault();
+      input.setAttribute('aria-expanded', 'true');
+      render(input.value);
+    });
+    input.addEventListener('input', () => {
+      if (input.getAttribute('aria-expanded') !== 'true') return;
+      clearTimeout(timer);
+      const search = input.value;
+      window.catalogRequests.push({ id, search });
+      shell.querySelector('[role="listbox"]')?.remove();
+      timer = setTimeout(() => render(search), remote ? 150 : 0);
+    });
+    input.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+    input.addEventListener('blur', close);
+  }
+  picker('phone-country', 'country', 'Country', ['United States +1', 'Canada +1', 'France +33']);
+  picker('location-picker', 'candidate-location', 'Location (City)', ['Toronto, Ontario, Canada', 'Toronto, Ohio, United States'], true);
+  picker('school-picker', 'school--0', 'School', ['Example University', 'Example College'], true);
+  picker('degree-picker', 'degree--0', 'Degree', ["Bachelor's Degree", "Master's Degree", 'Other']);
+  picker('eligibility-picker', 'question_eligibility', 'Are you legally eligible to work in Canada?', ['Yes', 'No']);
+  picker('history-picker', 'question_history', 'Have you worked at Example Employer?', ['I am a previous employee', 'I have not worked here']);
+  picker('graduation-picker', 'question_graduation', 'Please select and confirm your anticipated graduation date (Please note you must be currently enrolled in a program)', ['Fall 2027', 'Spring 2028']);
+  picker('privacy-picker', 'question_privacy', 'Applicant Privacy Acknowledgement', ['I acknowledge']);
+</script>
+</body></html>

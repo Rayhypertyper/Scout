@@ -1,0 +1,17 @@
+{
+  "fixtureType": "sanitized-dom-observation",
+  "tenant": "iA Financial Group",
+  "host": "ia.wd3.myworkdayjobs.com",
+  "locale": "en-US",
+  "step": { "heading": "Voluntary Disclosures", "index": 5, "count": 6 },
+  "sanitization": "Only questions, option labels, and control metadata retained; no applicant values or application answers retained.",
+  "controls": [
+    { "id": "personalInfoPerson--ethnicity", "kind": "single", "question": "Do you identify yourself as an ethnic minority or visible minority?", "options": ["I prefer not to answer (Canada)", "No - I do not identify with any of these groups (Canada)", "Yes - Ethnic minority (Canada)", "Yes - Visible minority (Canada)"] },
+    { "id": "personalInfoPerson--aboriginalIndigenousIdentification", "kind": "single", "question": "Do you identify as an Indigenous person?", "options": ["Yes", "No", "Decline to Answer"] },
+    { "id": "personalInfoPerson--sexualOrientations", "kind": "multi", "question": "Do you identify as a member of the LGBTQ+ community?", "options": ["I do not know", "I prefer not to answer", "No", "yes"] },
+    { "id": "personalInfoPerson--genderIdentities", "kind": "multi", "question": "What is your gender identity?", "options": ["None of these answers", "Bispiritual", "Female", "Male", "I prefer not to answer", "Non-binary"] },
+    { "id": "personalInfoPerson--disabilities", "kind": "multi", "question": "Do you identify yourself as a person with a disability or neurodivergent condition?", "options": ["I prefer not to answer (Canada)", "No - I am not a person with a disability or neurodivergent (Canada)", "Yes - but I prefer not to give details (Canada)", "Yes - Cognitive disability or neurodivergent condition (dyslexia, ASD, etc.) (Canada)", "Yes - Hearing impairment (Canada)", "Yes - Intellectual disability (Canada)", "Yes - Mental health disorders (anxiety disorders, bipolar affective disorder, etc.) (Canada)", "Yes - Motor disabilities (Canada)", "Yes - Other disability or neurodivergent condition (Canada)", "Yes - Visual impairment (Canada)"] }
+  ],
+  "consent": { "id": "termsAndConditions--acceptTermsAndAgreements", "kind": "checkbox", "question": "Yes, I have read and consent to the terms and conditions.", "manual": true },
+  "inspection": { "optionsOpenedWithoutSelection": true, "saveAndContinueActivated": false, "applicationSubmitted": false }
+}
