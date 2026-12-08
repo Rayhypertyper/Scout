@@ -2042,7 +2042,7 @@ async function onCheckPage() {
     rememberCurrentPage(tab, report);
     renderPageReport(report);
     const checkedMessage = report.ats === "Workday"
-      ? "Page checked. Workday autofill refreshes your saved legal name, removes extra Work Experience panels to match your saved count, and applies saved role descriptions. An exact saved Country or Phone Country Code preference may replace the site's preselected value. Your later application edits are preserved."
+      ? "Page checked. Workday autofill refreshes your saved legal name, removes extra Work Experience panels to match your saved count, and applies saved jobs and role descriptions over resume-parsed text. An exact saved Country or Phone Country Code preference may replace the site's preselected value. Your later application edits are preserved, except role descriptions, which always follow your Scout profile."
       : "Page checked. Scout will only fill fields you left blank.";
     showFeedback(report.supported ? checkedMessage : "Manual review is available for this page.", report.supported ? "success" : "error");
   } catch (error) {
@@ -2170,7 +2170,7 @@ async function onAutofill({ updateProfile = false, workdayTabId = null } = {}) {
       const savedFromWorkday = workdayEdits.saved.length
         ? ` Saved ${workdayEdits.saved.length} change${workdayEdits.saved.length === 1 ? "" : "s"} you made on Workday to your profile: ${workdayEdits.saved.slice(0, 6).join("; ")}${workdayEdits.saved.length > 6 ? "; …" : ""}.`
         : "";
-      showFeedback(`${updateProfile ? `Profile saved locally and applied to the active Workday application.${savedFromWorkday}` : "Workday session started."} ${updateProfile ? "Updated or filled" : "Filled"} ${count} fields${attachments ? ` and attached ${attachments} document${attachments === 1 ? "" : "s"}` : ""}.${writtenDraftStatus} Autofill refreshes your saved legal name and applies your saved work-experience count and role descriptions. An exact saved Country or Phone Country Code preference may replace the site's preselected value. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. ${trackerState} No step was advanced or submitted.`, "success");
+      showFeedback(`${updateProfile ? `Profile saved locally and applied to the active Workday application.${savedFromWorkday}` : "Workday session started."} ${updateProfile ? "Updated or filled" : "Filled"} ${count} fields${attachments ? ` and attached ${attachments} document${attachments === 1 ? "" : "s"}` : ""}.${writtenDraftStatus} Autofill refreshes your saved legal name and applies your saved work-experience count, jobs and role descriptions over resume-parsed text. An exact saved Country or Phone Country Code preference may replace the site's preselected value. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. ${trackerState} No step was advanced or submitted.`, "success");
       return;
     }
     if (!await validateBoundAccount()) return;
@@ -2430,9 +2430,9 @@ function renderPageReport(report) {
   if (workday && report.sessionPaused) {
     elements.workdaySessionNote.textContent = "Filling is paused. Existing fields stay in place, and profile edits save without changing this page. Resume filling continues with your latest saved details.";
   } else if (workday && report.sessionActive) {
-    elements.workdaySessionNote.textContent = `Session active until ${new Date(report.sessionExpiresAt).toLocaleTimeString()}. Autofill refreshes your saved legal name, removes extra Work Experience rows, and applies saved role descriptions. Your later application edits are preserved. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. An exact saved Country or Phone Country Code preference may replace the site's preselected value.`;
+    elements.workdaySessionNote.textContent = `Session active until ${new Date(report.sessionExpiresAt).toLocaleTimeString()}. Autofill refreshes your saved legal name, removes extra Work Experience rows, and applies saved jobs and role descriptions over resume-parsed text. Your later application edits are preserved, except role descriptions, which always follow your Scout profile. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. An exact saved Country or Phone Country Code preference may replace the site's preselected value.`;
   } else if (workday) {
-    elements.workdaySessionNote.textContent = "Workday autofill refreshes your saved legal name, removes extra Work Experience rows to match your saved count, and applies saved role descriptions. Your later application edits are preserved. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. An exact saved Country or Phone Country Code preference may replace the site's preselected value.";
+    elements.workdaySessionNote.textContent = "Workday autofill refreshes your saved legal name, removes extra Work Experience rows to match your saved count, and applies saved jobs and role descriptions over resume-parsed text. Your later application edits are preserved, except role descriptions, which always follow your Scout profile. Update profile first saves fields you changed on Workday to your profile, then replaces other profile values and removes extra Website rows. An exact saved Country or Phone Country Code preference may replace the site's preselected value.";
   }
   renderUnknownQuestions(report.unknownQuestions ?? []);
   elements.submissionDetection.textContent = report.confirmationDetected

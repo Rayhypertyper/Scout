@@ -547,16 +547,13 @@
       const rowIndex = [...available].find((index) => !profileRowIsMeaningful("experience", existingRows[index]));
       if (rowIndex !== undefined) assign(profileIndex, rowIndex);
     }
-    // An active session uses saved work history even when resume parsing put
-    // the wrong employer in a row. Keep identity matches first, and never
-    // resolve ambiguous same-employer jobs or replace a manually edited row
-    // automatically. One-shot blank filling still requires an explicit Update.
-    const protectedRows = new Set(options.protectedRowIndices ?? []);
-    if (applyProfileUpdates || options.replaceUnmatchedRows === true) for (const profileIndex of [...pending]) {
-      const company = normalizeQuestion(configured.rows[profileIndex]?.company);
-      if (!applyProfileUpdates && (!company || [...available].some((index) =>
-        normalizeQuestion(existingRows[index]?.company) === company))) continue;
-      const candidates = [...available].filter((index) => applyProfileUpdates || !protectedRows.has(index));
+    // Update profile and an autofill session both treat saved work history as
+    // authoritative: every saved job takes a row, even one the resume parser
+    // or the applicant filled with another job, or one at the same employer.
+    // Identity matches above still come first, so matched jobs keep their
+    // rows. One-shot blank filling only uses matches and empty rows.
+    if (applyProfileUpdates || options.assignEverySavedJob === true) for (const profileIndex of [...pending]) {
+      const candidates = [...available];
       const rowIndex = candidates.includes(profileIndex) ? profileIndex : candidates[0];
       if (rowIndex !== undefined) {
         assign(profileIndex, rowIndex);

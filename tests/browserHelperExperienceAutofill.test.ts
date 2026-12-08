@@ -237,20 +237,34 @@ describe("Workday work experience autofill", () => {
     expect(fixture.rows.map(rowRecord)).toEqual([saved]);
   });
 
-  it("preserves a directly edited unmatched job rather than combining it with a saved job", async () => {
+  it("replaces an edited job from another employer with the saved job, role description included", async () => {
     const fixture = experienceHarness(1);
-    const editedJob = { ...newJob, description: "My manual description" };
-    seedRow(fixture.rows[0]!, editedJob);
+    seedRow(fixture.rows[0]!, { ...newJob, description: "My manual description" });
     await fixture.fillSession({ experienceCount: 1, experience: [firstJob] }, new Set(["repeatable:experience:0:description"]));
-    expect(fixture.rows.map(rowRecord)).toEqual([editedJob]);
+    expect(fixture.rows.map(rowRecord)).toEqual([firstJob]);
   });
 
-  it("keeps ambiguous jobs at the same employer for review during automatic session filling", async () => {
+  it("replaces a matched job's role description that was typed on Workday during the session", async () => {
+    const fixture = experienceHarness(1);
+    seedRow(fixture.rows[0]!, { ...firstJob, description: "Typed on Workday" });
+    await fixture.fillSession({ experienceCount: 1, experience: [firstJob] }, new Set(["repeatable:experience:0:description"]));
+    expect(fixture.rows[0]!.description.value).toBe(firstJob.description);
+  });
+
+  it("applies saved jobs after Work Experience rows were added or deleted on Workday", async () => {
+    const fixture = experienceHarness(1);
+    seedRow(fixture.rows[0]!, { ...newJob, description: "Resume-parsed text" });
+    const report = await fixture.fillSession({ experienceCount: 1, experience: [firstJob] }, new Set(["repeatable:experience:structure"]));
+    expect(fixture.rows.map(rowRecord)).toEqual([firstJob]);
+    expect(report.sectionWarnings.filter(({ message }) => message.includes("could not be matched"))).toEqual([]);
+  });
+
+  it("fills two saved jobs at one employer in saved order during a session", async () => {
     const fixture = experienceHarness(2);
     fixture.rows.forEach(row => { row.company.value = firstJob.company; row.title.value = ""; });
-    const before = fixture.rows.map(rowRecord);
-    await fixture.fillSession({ experienceCount: 2, experience: [firstJob, { ...newJob, company: firstJob.company }] });
-    expect(fixture.rows.map(rowRecord)).toEqual(before);
+    const secondRole = { ...newJob, company: firstJob.company };
+    await fixture.fillSession({ experienceCount: 2, experience: [firstJob, secondRole] });
+    expect(fixture.rows.map(rowRecord)).toEqual([firstJob, secondRole]);
   });
 
   it("adds a newly saved job before an existing job without filling either from the other's position", async () => {

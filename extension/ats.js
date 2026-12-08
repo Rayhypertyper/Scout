@@ -2716,13 +2716,23 @@
     }
     const key = `repeatable:${context.section.kind}:${context.rowIndex}:${context.field}`;
     const updateFromProfile = context.options.applyProfileUpdates === true && !saved.answer;
-    if (context.options.userEditedKeys?.has(key) && !updateFromProfile) { result.leftExisting += 1; return; }
+    const userEdited = context.options.userEditedKeys?.has(key) === true;
+    if (userEdited && !updateFromProfile && !savedDescriptionReplacesEdit(context, desired)) { result.leftExisting += 1; return; }
     if (normalizeValue(control.value) === desired) { result.leftExisting += 1; return; }
     if (normalize(control.value) && !updateFromProfile && !syncExperience) { result.leftExisting += 1; return; }
     requireWorkdayActionAllowed();
     dispatchValue(control, desired);
     result.filled.push(`${repeatableRowLabel(context.section, context.rowIndex)} · ${label}`);
     await wait(WORKDAY_FIELD_INTERVAL_MS);
+  }
+
+  // A saved role description is authoritative during autofill: it replaces
+  // whatever the Role Description box holds, text typed on Workday included.
+  // Edit descriptions in Scout. Other fields keep the applicant's Workday
+  // edits, and nothing saved means nothing is cleared.
+  function savedDescriptionReplacesEdit(context, desired) {
+    return context.section.kind === "experience" && context.field === "description"
+      && Boolean(context.options.session) && Boolean(desired);
   }
 
   function rowPickerQuestion(context, label) {
@@ -3531,9 +3541,7 @@
       const plan = ANSWER_CONTRACT.planWorkdayRows(profile, section.kind, rows.map((row) => workdayRowIdentity(section, row)));
       const experiencePlan = section.kind === "experience"
         ? ANSWER_CONTRACT.planWorkdayExperienceRows(profile, rows.map((row) => workdayExperienceRecord(row, section)), options.applyProfileUpdates === true, {
-          replaceUnmatchedRows: Boolean(options.session) && syncExperienceRows,
-          protectedRowIndices: rows.flatMap((_, index) => [...(options.userEditedKeys ?? [])]
-            .some((key) => key.startsWith(`repeatable:experience:${index}:`)) ? [index] : []),
+          assignEverySavedJob: Boolean(options.session),
         })
         : null;
       if (rows.length < configured.targetCount) addSectionWarning(result, section, null,
